@@ -24,7 +24,10 @@ jobs:
   deploy:
     name: Deploy to Azure App Service
     needs: ci
-    if: github.ref == 'refs/heads/main'
+    # Skipped (not failed) until the Azure target is configured:
+    # set repo variable AZURE_WEBAPP_NAME and secret
+    # AZURE_WEBAPP_PUBLISH_PROFILE to enable deployment.
+    if: github.ref == 'refs/heads/main' && vars.AZURE_WEBAPP_NAME != ''
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
